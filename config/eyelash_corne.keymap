@@ -32,6 +32,18 @@
         };
     };
 
+    combos {
+        compatible = "zmk,combos";
+
+        combo_fn {
+            timeout-ms = <40>;
+            layers = <0>;
+            /* Pulgares de Number y Symbol en el mapa físico de Eyelash Corne. */
+            key-positions = <43 46>;
+            bindings = <&mo LAYER_FN>;
+        };
+    };
+
     keymap {
         compatible = "zmk,keymap";
 
@@ -42,7 +54,7 @@
                 &kp TAB   &kp Q &kp W &kp E &kp R &kp T          &kp UP               &kp Y &kp U &kp I     &kp O   &kp P    &kp BSPC
                 &kp LCTRL &kp A &kp S &kp D &kp F &kp G &kp LEFT &kp RET  &kp RIGHT   &kp H &kp J &kp K     &kp L   &kp SEMI &kp SQT
                 &td0      &kp Z &kp X &kp C &kp V &kp B &kp SPACE &kp DOWN            &kp N &kp M &kp COMMA &kp DOT &kp FSLH &kp RSHIFT
-                                &kp LGUI &mo LAYER_NUMBER &lt LAYER_FN SPACE         &lt LAYER_FN RET &mo LAYER_SYMBOL &kp RALT
+                                &kp LGUI &mo LAYER_NUMBER &kp SPACE                  &kp RET &mo LAYER_SYMBOL &kp RALT
             >;
         };
 
