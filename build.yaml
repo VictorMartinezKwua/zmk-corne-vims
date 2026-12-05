@@ -1,3 +1,4 @@
+# The Eyelash Corne shield supplies the SPI wiring for nice_view_gem.
 include:
   - board: nice_nano_v2
     shield: eyelash_corne_left nice_view_gem
