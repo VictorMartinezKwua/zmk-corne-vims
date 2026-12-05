@@ -1,33 +1,23 @@
-- [Chinese](README.md)
-- [English](README_EN.md)
+# Eyelash Corne · NERV v4
 
-# 睫毛外设 (Eyelash Peripherals) Corne ZMK Repository
+[Español](README.md)
 
-**This keyboard is not the same as [foostan's Corne](https://github.com/foostan/crkbd). It will not work with standard `corne` firmware.**
+ZMK configuration for the 48-position Eyelash Corne with nice!nano v2 controllers, a left rotary encoder, a right joystick, and two SSD1306 OLEDs. Use the firmware built for this specific board.
 
-![Photo of Eyelash Peripherals Corne](https://ae01.alicdn.com/kf/Sa797fee25edd44248fbfdb0e13d44e00B.jpg)
+## Keyboard
 
-If you need a 3D model of this keyboard, email `380465425@qq.com`.
-2025.8.22 update the soft off.When you press the keys Q, S and Z simultaneously and hold them for 2 seconds, the keyboard will enter a deep sleep state and cannot be awakened by pressing the keys. This function can be used when carrying it outside. The activation method is to press the reset switch once.This month, I also updated the ultra-thin versions of the corne and sofle cases. The frame and base plate have been thickened, and the opening of the reset switch has been adjusted, so that the reset switch can be easily pressed. At present, we are still conceptualizing how to design the shell with an inclined bracket.If you have carefully examined a PCB, you will notice that there are reserved interfaces for expansion IO. I wonder if anyone has been able to utilize them,I will try it！
+The four layers are QWERTY, NUMBER, SYMBOL, and Fn. The inner thumb keys send Space and Enter directly and can be held. Hold the NUMBER or SYMBOL thumb to open that layer. From QWERTY, press those two layer thumbs together and hold them to open Fn. The encoder controls volume on all layers. The joystick sends arrows and Enter on QWERTY and controls the mouse on the other layers. Both press and release debounce are set to 8 ms.
 
-2025/8/22
-update the soft off.When you press the keys Q, S and Z simultaneously and hold them for 2 seconds, the keyboard will enter a deep sleep state and cannot be awakened by pressing the keys. This function can be used when carrying it outside. The activation method is to press the reset switch once.
-This month, I also updated the ultra-thin versions of the corne and sofle cases. The frame and base plate have been thickened, and the opening of the reset switch has been adjusted, so that the reset switch can be easily pressed. At present, we are still conceptualizing how to design the shell with an inclined bracket.If you have carefully examined a PCB, you will notice that there are reserved interfaces for expansion IO. I wonder if anyone has been able to utilize them,I will try it！
-The GIF animations on the right-hand keyboard screen have been removed, which will significantly reduce the power consumption of the right-hand keyboard.
+[Layer guide in Spanish](studio-keymap.md) · [Key diagram](keymap-drawer/eyelash_corne.svg) · [ZMK keymap](config/eyelash_corne.keymap) · [Firmware settings](config/eyelash_corne.conf)
 
--2026/6/22
-The keyboard now supports key remapping via DYA STUDIO. Chinese users should contact the seller to obtain the Chinese version of the DYA STUDIO installer. This PC software offers better key remapping functionality than ZMK Studio. Website: https://studio.dya.cormoran.works/ https://studio.dya.cormoran.works/
+## Displays
 
-## Instructions
+Both screens show the USB or Bluetooth output and the battery percentage for their own half. The left screen shows typing-reactive waves and bars, the NERV logo, Bluetooth profile indicators, and the active layer. The right screen loops a close-up of two intertwined Longinus spears with one-bit pixel shading.
 
-1. [Fork this repository](https://docs.github.com/en/get-started/quickstart/fork-a-repo#forking-a-repository).
-2. [Click the **Actions** tab and make sure the workflow is enabled](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs/disabling-and-enabling-a-workflow#enabling-a-workflow).
-3. Make sure the `eyelash_corne` project in [`config/west.yml`](config/west.yml) still works. The `boards/arm/eyelash_corne` folder will be downloaded from this URL.
-4. If there is still a `boards/arm/eyelash_corne` folder in your fork, delete it.
+[Screen mockup](docs/examples/nerv-v4/maqueta-nerv.png) · [Animated demo](docs/examples/nerv-v4/demo-nerv-longinus.gif) · [Left at native scale](docs/examples/nerv-v4/izquierda-32x128.png) · [Right at native scale](docs/examples/nerv-v4/derecha-32x128.png)
 
-**If you already have a ZMK config repository, [you can add this one as a module instead of forking](https://zmk.dev/docs/features/modules#building-with-modules).**
+The previews use sample status values. Animation frames are 32 × 128 pixels in portrait orientation and use a one-bit palette. Edit the [sprite sheets](display/assets) and run `python3 scripts/generate_nerv_frames.py` with Pillow installed to regenerate the firmware frame data.
 
-## Keymap Diagram
+## Firmware
 
-![Diagram of config/eyelash_corne.keymap](keymap-drawer/eyelash_corne.svg "generated by @caksoylar's Keymap Drawer")
-
+The [NERV v4 firmware guide](docs/firmware-nerv-v4.md) lists the installed build, the two UF2 hashes, and the flashing procedure in Spanish. The [build matrix](build.yaml) builds one UF2 per half and enables ZMK Studio over USB on the left. The firmware uses the [vendor's hardware definition](https://github.com/a741725193/zmk-new_corne).
