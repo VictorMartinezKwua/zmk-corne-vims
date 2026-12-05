@@ -5,6 +5,7 @@
 #include <string.h>
 
 #include <lvgl.h>
+#include <zephyr/devicetree.h>
 #include <zephyr/kernel.h>
 #include <zephyr/sys/atomic.h>
 #include <zephyr/sys/util.h>
@@ -40,7 +41,7 @@ struct oled_state {
 };
 
 static lv_obj_t *canvas;
-static uint8_t canvas_data[PALETTE_BYTES + FRAME_BYTES];
+static uint8_t canvas_data[LV_IMG_BUF_SIZE_INDEXED_1BIT(OLED_HEIGHT, OLED_WIDTH)] __aligned(4);
 static struct oled_state shown;
 static bool has_drawn;
 
@@ -294,13 +295,17 @@ static void refresh(lv_timer_t *timer) {
 }
 
 lv_obj_t *zmk_display_status_screen(void) {
+    /* The vendor panel uses the SSD1306's reverse-display mode. */
+    bool inverted = DT_PROP(DT_CHOSEN(zephyr_display), inversion_on);
+    lv_color_t background = inverted ? lv_color_white() : lv_color_black();
+    lv_color_t foreground = inverted ? lv_color_black() : lv_color_white();
     lv_obj_t *screen = lv_obj_create(NULL);
-    lv_obj_set_style_bg_color(screen, lv_color_black(), 0);
+    lv_obj_set_style_bg_color(screen, background, 0);
     lv_obj_set_style_bg_opa(screen, LV_OPA_COVER, 0);
     canvas = lv_canvas_create(screen);
     lv_canvas_set_buffer(canvas, canvas_data, OLED_HEIGHT, OLED_WIDTH, LV_IMG_CF_INDEXED_1BIT);
-    lv_canvas_set_palette(canvas, 0, lv_color_black());
-    lv_canvas_set_palette(canvas, 1, lv_color_white());
+    lv_canvas_set_palette(canvas, 0, background);
+    lv_canvas_set_palette(canvas, 1, foreground);
     lv_obj_align(canvas, LV_ALIGN_TOP_LEFT, 0, 0);
     lv_timer_create(refresh, 90, NULL);
     refresh(NULL);
